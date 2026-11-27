@@ -1,0 +1,21 @@
+name: Basic CI Test
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  simple-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify runner environment
+        run: |
+          echo "GitHub Actions is working properly!"
+          echo "Date: $(date)"
+          echo "OS: $RUNNER_OS"
+          ls -la
